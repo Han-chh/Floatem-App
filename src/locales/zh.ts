@@ -4,8 +4,8 @@ export const zh = {
   home: {
     eyebrow: 'Floatem · 桌面笔记与待办',
     title: ['想法在前，', '专注在后。'],
-    body: '随手记下笔记和待办，再把重要内容悬浮到桌面。Floatem 常驻菜单栏而不占用 Dock，需要时看得到，不需要时不打扰。',
-    note: '需要时，就在眼前。',
+    body: '按默认快捷键 Shift + Space，随时唤起 Floatem，记下笔记与待办，再把重要内容悬浮到桌面。',
+    note: '默认 Shift + Space · 随时唤起',
     themeTitle: '六种主题，\n换一种桌面状态。',
     themeBody: '经典色、浮光、梅、兰、竹、菊。用一处轻盈的底色，区分每一段专注。',
     flowTitle: '记录、悬浮、完成。\n工作不用来回切换。',
@@ -23,7 +23,7 @@ export const zh = {
       ['05', '用主题分隔不同的专注状态', '从六种浅色主题中选择适合当下桌面的颜色，也可随时切换简体中文或英文界面。主题会同时应用到 Floatem 的主要工作区域。', '在长时间工作里，用不同色调区分任务氛围，让悬浮卡片与桌面更协调；颜色服务于辨认和专注，而不只是装饰。', '经典色 · 浮光 · 梅 · 兰 · 竹 · 菊'],
     ],
   },
-  download: { label: '下载 Floatem', title: '下载后，\n马上开始记录。', intro: 'Floatem 已为你的日常桌面准备好。选择平台后即可开始。', mac: '在 Mac App Store 获取', windows: 'Windows 版本即将到来', coming: '即将推出', current: '当前版本', update: '本次更新', requirement: '系统要求' },
+  download: { label: '下载 Floatem', title: '下载后，\n马上开始记录。', intro: '下载并启动 Floatem 后，按默认快捷键 Shift + Space 即可呼出主窗口。也可点击菜单栏图标，快捷键可在设置中修改。', mac: '在 Mac App Store 获取', windows: 'Windows 版本即将到来', coming: '即将推出', current: '当前版本', update: '本次更新', requirement: '系统要求' },
   support: {
     label: '技术支持', title: '需要帮忙时，\n我们随时在。', intro: '遇到问题、有功能建议，或想了解隐私设置，都可以直接来信。', contact: '联系 Floatem', contactTitle: '告诉我们你正在遇到什么问题。', contactHint: '点击邮箱，即可新建邮件。', contactTopics: ['使用问题', '功能建议', '隐私咨询'], faq: '常见问题',
     questions: [
