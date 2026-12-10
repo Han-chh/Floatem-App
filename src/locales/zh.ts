@@ -1,6 +1,6 @@
 export const zh = {
   nav: { features: '功能', download: '下载', support: '技术支持', privacy: '隐私' },
-  common: { get: '获取 Floatem', explore: '探索功能', latest: '最新版本', allThemes: '六种主题', back: '返回首页' },
+  common: { get: '获取 Floatem', explore: '探索功能', latest: '更新预览', allThemes: '六种主题', back: '返回首页' },
   home: {
     eyebrow: 'Floatem · 桌面笔记与待办',
     title: ['想法在前，', '专注在后。'],
@@ -23,7 +23,7 @@ export const zh = {
       ['05', '用主题分隔不同的专注状态', '从六种浅色主题中选择适合当下桌面的颜色，也可随时切换简体中文或英文界面。主题会同时应用到 Floatem 的主要工作区域。', '在长时间工作里，用不同色调区分任务氛围，让悬浮卡片与桌面更协调；颜色服务于辨认和专注，而不只是装饰。', '经典色 · 浮光 · 梅 · 兰 · 竹 · 菊'],
     ],
   },
-  download: { label: '下载 Floatem', title: '下载后，\n马上开始记录。', intro: '下载并启动 Floatem 后，按默认快捷键 Shift + Space 即可呼出主窗口。也可点击菜单栏图标，快捷键可在设置中修改。', mac: '在 Mac App Store 获取', windows: 'Windows 版本即将到来', coming: '即将推出', current: '当前版本', update: '本次更新', requirement: '系统要求' },
+  download: { label: '下载 Floatem', title: '下载后，\n马上开始记录。', intro: '默认按 Shift + Space 呼出 Floatem，也可点击菜单栏图标。当前 App Store 版本为 1.3.0；1.3.1 尚未上架，以下为更新预览。', mac: '在 Mac App Store 获取', windows: 'Windows 版本即将到来', coming: '即将推出', current: '更新预览', update: '本次更新', requirement: '系统要求' },
   support: {
     label: '技术支持', title: '需要帮忙时，\n我们随时在。', intro: '遇到问题、有功能建议，或想了解隐私设置，都可以直接来信。', contact: '联系 Floatem', contactTitle: '告诉我们你正在遇到什么问题。', contactHint: '点击邮箱，即可新建邮件。', contactTopics: ['使用问题', '功能建议', '隐私咨询'], faq: '常见问题',
     questions: [

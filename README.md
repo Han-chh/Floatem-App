@@ -2,7 +2,7 @@
 
 独立的 Floatem 宣发与技术支持网站，可单独公开到 GitHub，不会泄露主应用仓库。
 
-当前网站发布信息与 **Floatem 1.3.0 (build 73)** 同步，版本、构建号、发布日期和更新内容集中维护在 `src/content/release.json`，由 `src/content/site.ts` 引用。
+当前网站发布信息与 **Floatem 1.3.1 (build 93)** 同步，版本、构建号、发布日期和更新内容集中维护在 `src/content/release.json`，由 `src/content/site.ts` 引用。
 
 ## 本地运行
 
@@ -27,3 +27,5 @@ npm run dev
 在仓库 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**。如使用自定义域名，在该页面配置域名即可。Vite 已使用相对资源路径，因此同时兼容 `username.github.io/repository/` 和自定义域名。
 
 > 此工作流面向独立网站仓库；这正好保证公开部署时不会包含 Floatem 的私有主代码。
+
+当前 1.3.1 为官网更新预览，App Store 公开版核对为 1.3.0（2026-12-10）。正式上架后再更新中英文首页和下载页的预览标识及商店版本说明。沙盒基于 1.3.1 build 93；原有 bridge.js 与剪贴板实现保留。

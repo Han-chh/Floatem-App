@@ -74,6 +74,8 @@
       suppressBackgroundActivityPrompt: true,
       suppressLanguageMismatchPrompt: true,
       hasSeenHelpEntryHint: true,
+      hasCompletedFirstRunSetup: true,
+      hasSeenHotkeyHint: true,
       enableParticles: true,
       enableReminderSound: true,
     });
@@ -404,6 +406,7 @@
       post('settings-updated', merged);
     },
     async getSystemLanguage() { return requestedLanguage; },
+    async getSystemLanguageInfo() { return { locale: navigator.language || requestedLanguage, recommendedLanguage: requestedLanguage }; },
     async getLaunchAtLoginStatus() { return { enabled: settings().launchAtLogin !== false, status: 'enabled' }; },
     async getBackgroundActivityStatus() { return { activationEpoch: 1, enabled: true, status: 'enabled' }; },
     async getHotkeyRegistrationState() {
