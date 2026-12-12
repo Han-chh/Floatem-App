@@ -2,7 +2,7 @@
 
 独立的 Floatem 宣发与技术支持网站，可单独公开到 GitHub，不会泄露主应用仓库。
 
-当前网站发布信息与 **Floatem 1.3.2 (build 94)** 同步，版本、构建号、发布日期和更新内容集中维护在 `src/content/release.json`，由 `src/content/site.ts` 引用。
+当前网站发布信息与 **Floatem 1.3.2 (build 95)** 同步，版本、构建号、发布日期和更新内容集中维护在 `src/content/release.json`，由 `src/content/site.ts` 引用。
 
 ## 本地运行
 
