@@ -2,7 +2,7 @@
 
 独立的 Floatem 宣发与技术支持网站，可单独公开到 GitHub，不会泄露主应用仓库。
 
-当前网站发布信息与 **Floatem 1.3.2 (build 95)** 同步，版本、构建号、发布日期和更新内容集中维护在 `src/content/release.json`，由 `src/content/site.ts` 引用。
+当前网站发布信息与 **Floatem 1.4.0 (build 103)** 同步，版本、构建号、发布日期和更新内容集中维护在 `src/content/release.json`，由 `src/content/site.ts` 引用。
 
 ## 本地运行
 
@@ -28,4 +28,4 @@ npm run dev
 
 > 此工作流面向独立网站仓库；这正好保证公开部署时不会包含 Floatem 的私有主代码。
 
-当前 1.3.1 为官网更新预览，App Store 公开版核对为 1.3.0（2026-12-10）。正式上架后再更新中英文首页和下载页的预览标识及商店版本说明。沙盒基于 1.3.1 build 93；原有 bridge.js 与剪贴板实现保留。
+官网将 1.4.0 标为预览版，公开下载版本以 Mac App Store 页面为准。沙盒使用 1.4.0（build 103），可体验悬浮卡收起、恢复和教程提示。

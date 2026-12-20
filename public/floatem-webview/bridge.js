@@ -423,6 +423,11 @@
       post('show-floating-card', payload);
     },
     async closeFloatingCard(card) { post('close-floating-card', card); },
+    async setFloatingCardGuide(card, guide) { post('set-floating-card-guide', { card, guide }); },
+    async clearFloatingCardGuides() { post('clear-floating-card-guides'); },
+    async completeFloatingCardGuide(phase) {
+      post('complete-floating-card-guide', { card: cardReference(window.__FLOATEM_FLOATING_CARD_STATE__), phase });
+    },
     async resizeFloatingCard(size) {
       post('resize-floating-card', Object.assign({
         card: cardReference(window.__FLOATEM_FLOATING_CARD_STATE__),
@@ -538,7 +543,7 @@
     async openBackgroundActivitySettings() {},
     async setEditableInputActive() {},
     async setTextCompositionActive() {},
-    async setWindowTheme() {},
+    async setWindowTheme(theme) { post('window-theme', theme); },
     async openTextColorPanel() {},
     async pickScreenColor() { return null; },
     async readClipboardText() { try { return await navigator.clipboard.readText(); } catch { return ''; } },

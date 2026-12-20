@@ -58,12 +58,21 @@ type DragPreview = {
 }
 
 type HostMessage = { source?: string, type?: string, detail?: unknown }
+type FloatingGuide = { phase: string, title: string, instruction: string }
 type FloatingWindow = Window & { __FLOATEM_FLOATING_CARD_STATE__?: DemoPayload | null }
 type DragPreviewWindow = Window & { __FLOATEM_DRAG_PREVIEW_STATE__?: DemoPayload | null }
 
 const WEBVIEW_PATH = `${import.meta.env.BASE_URL}floatem-webview`
-const WEBVIEW_REVISION = '1.3.2-95'
+const WEBVIEW_REVISION = '1.4.0-103'
 const SANDBOX_MENU_BAR_HEIGHT = 28
+const COMPACT_CARD_SIZE = 30
+
+function dispatchFrameEvent(target: Window | null | undefined, name: string, detail: unknown) {
+  if (!target) return
+  const event = target.document.createEvent('CustomEvent')
+  event.initCustomEvent(name, false, false, detail)
+  target.dispatchEvent(event)
+}
 
 function referenceFromPayload(payload: DemoPayload): CardReference {
   return payload.kind === 'note' ? { kind: 'note', id: payload.note.id } : { kind: 'todo', id: payload.todo.id }
@@ -111,6 +120,8 @@ export function FloatplaneDemo({ siteLocale, onCollapse }: { siteLocale: DemoLan
   const mainFrameRef = useRef<HTMLIFrameElement>(null)
   const dragPreviewFrameRef = useRef<HTMLIFrameElement>(null)
   const floatingFrameRefs = useRef(new Map<string, HTMLIFrameElement>())
+  const floatingGuidesRef = useRef(new Map<string, FloatingGuide>())
+  const floatingThemeRef = useRef<string | undefined>(undefined)
   const floatingWindowRefs = useRef(new Map<string, HTMLDivElement>())
   const floatingCardsRef = useRef<FloatingCard[]>([])
   const dragOriginsRef = useRef(new Map<string, { x: number, y: number }>())
@@ -135,7 +146,7 @@ export function FloatplaneDemo({ siteLocale, onCollapse }: { siteLocale: DemoLan
   const mainFrameDocument = useMemo(() => {
     const webviewBase = new URL(`${WEBVIEW_PATH}/`, window.location.href).href
     const runtimeUrl = mainSource.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
-    return `<!doctype html><html lang="${siteLocale}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="floatem-webview-url" content="${runtimeUrl}"><base href="${webviewBase}"><title>Floatem</title><script src="./bridge.js"><\/script><script type="module" crossorigin src="./assets/main-DFucOgBR.js"><\/script><link rel="stylesheet" crossorigin href="./assets/main-DcYpWNQ4.css"></head><body><div id="root"></div></body></html>`
+    return `<!doctype html><html lang="${siteLocale}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="floatem-webview-url" content="${runtimeUrl}"><base href="${webviewBase}"><title>Floatem</title><script src="./bridge.js"><\/script><script type="module" crossorigin src="./assets/main-CJoDfebw.js"><\/script><link rel="stylesheet" crossorigin href="./assets/main-Bdy3D2SI.css"></head><body><div id="root"></div></body></html>`
   }, [mainSource, siteLocale])
   const dragPreviewSource = useMemo(() => `${WEBVIEW_PATH}/index.html?mode=drag-preview&language=${siteLocale}&revision=${WEBVIEW_REVISION}`, [siteLocale])
   const systemClock = useMemo(() => {
@@ -162,11 +173,7 @@ export function FloatplaneDemo({ siteLocale, onCollapse }: { siteLocale: DemoLan
   )
 
   const dispatchMainEvent = useCallback((name: string, detail: unknown) => {
-    const target = mainFrameRef.current?.contentWindow
-    if (!target) return
-    const event = target.document.createEvent('CustomEvent')
-    event.initCustomEvent(name, false, false, detail)
-    target.dispatchEvent(event)
+    dispatchFrameEvent(mainFrameRef.current?.contentWindow, name, detail)
   }, [])
 
   const syncFloatingState = useCallback((cards: FloatingCard[]) => {
@@ -310,8 +317,56 @@ export function FloatplaneDemo({ siteLocale, onCollapse }: { siteLocale: DemoLan
       if (event.origin !== window.location.origin || event.data?.source !== 'floatplane-web-demo') return
       const { type, detail } = event.data
 
-      if (type === 'frontend-ready' && event.source === mainFrameRef.current?.contentWindow) {
-        setMainFrameReady(true)
+      const mainSource = event.source === mainFrameRef.current?.contentWindow
+
+      if (type === 'frontend-ready') {
+        if (mainSource) {
+          setMainFrameReady(true)
+        } else {
+          const floatingFrame = [...floatingFrameRefs.current].find(([, frame]) => frame.contentWindow === event.source)
+          if (floatingFrame) {
+            const [key, frame] = floatingFrame
+            dispatchFrameEvent(frame.contentWindow, 'floatem:floating-card-guide', floatingGuidesRef.current.get(key) ?? null)
+            if (floatingThemeRef.current) {
+              dispatchFrameEvent(frame.contentWindow, 'floatem:floating-window-theme', floatingThemeRef.current)
+            }
+          }
+        }
+        return
+      }
+
+      if (type === 'window-theme' && mainSource && typeof detail === 'string') {
+        floatingThemeRef.current = detail
+        for (const frame of floatingFrameRefs.current.values()) {
+          dispatchFrameEvent(frame.contentWindow, 'floatem:floating-window-theme', detail)
+        }
+        return
+      }
+
+      if (type === 'set-floating-card-guide' && mainSource && detail && typeof detail === 'object') {
+        const { card, guide } = detail as { card?: unknown, guide?: FloatingGuide | null }
+        if (!isCardReference(card)) return
+        const key = cardKey(card)
+        if (guide) floatingGuidesRef.current.set(key, guide)
+        else floatingGuidesRef.current.delete(key)
+        dispatchFrameEvent(floatingFrameRefs.current.get(key)?.contentWindow, 'floatem:floating-card-guide', guide ?? null)
+        return
+      }
+
+      if (type === 'clear-floating-card-guides' && mainSource) {
+        floatingGuidesRef.current.clear()
+        for (const frame of floatingFrameRefs.current.values()) {
+          dispatchFrameEvent(frame.contentWindow, 'floatem:floating-card-guide', null)
+        }
+        return
+      }
+
+      if (type === 'complete-floating-card-guide' && detail && typeof detail === 'object') {
+        const { card, phase } = detail as { card?: unknown, phase?: unknown }
+        if (!isCardReference(card) || (phase !== 'resize' && phase !== 'compact' && phase !== 'scroll')) return
+        const key = cardKey(card)
+        if (floatingFrameRefs.current.get(key)?.contentWindow !== event.source || floatingGuidesRef.current.get(key)?.phase !== phase) return
+        dispatchMainEvent('floatem:floating-card-guide-completed', { ...card, phase })
         return
       }
 
@@ -556,15 +611,17 @@ export function FloatplaneDemo({ siteLocale, onCollapse }: { siteLocale: DemoLan
           anchor?: unknown
           horizontalAnchor?: unknown
           dialogOpen?: unknown
+          compact?: unknown
         }
         if (!isCardReference(resize.card) || typeof resize.width !== 'number' || typeof resize.height !== 'number') return
         const desktop = desktopRef.current?.getBoundingClientRect()
         setFloatingCards((current) => current.map((card) => {
           if (card.key !== cardKey(resize.card as CardReference)) return card
-          const contentWidth = clamp(Math.ceil(resize.width as number), 220, Math.max(220, desktop?.width ?? 1_600))
+          const compact = resize.compact === true
+          const contentWidth = compact ? COMPACT_CARD_SIZE : clamp(Math.ceil(resize.width as number), 220, Math.max(220, desktop?.width ?? 1_600))
           const minimumHeight = card.payload.kind === 'todo' ? 40 : 72
           const availableHeight = Math.max(minimumHeight, (desktop?.height ?? 1_000) - SANDBOX_MENU_BAR_HEIGHT)
-          const contentHeight = clamp(Math.ceil(resize.height as number), minimumHeight, availableHeight)
+          const contentHeight = compact ? COMPACT_CARD_SIZE : clamp(Math.ceil(resize.height as number), minimumHeight, availableHeight)
           const horizontalAnchor = resize.horizontalAnchor === 'right' ? 'right' : 'left'
           const verticalAnchor = resize.anchor === 'bottom' ? 'bottom' : 'top'
           const anchoredX = horizontalAnchor === 'right'
@@ -586,7 +643,7 @@ export function FloatplaneDemo({ siteLocale, onCollapse }: { siteLocale: DemoLan
             y: resize.dialogOpen === true ? anchoredY : clamp(anchoredY, minY, maxY),
             width: contentWidth,
             height: contentHeight,
-            expandedHeight: card.collapsed || resize.dialogOpen === true ? card.expandedHeight : contentHeight,
+            expandedHeight: compact || card.collapsed || resize.dialogOpen === true ? card.expandedHeight : contentHeight,
           }
         }))
         return
