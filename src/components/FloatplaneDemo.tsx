@@ -63,7 +63,7 @@ type FloatingWindow = Window & { __FLOATEM_FLOATING_CARD_STATE__?: DemoPayload |
 type DragPreviewWindow = Window & { __FLOATEM_DRAG_PREVIEW_STATE__?: DemoPayload | null }
 
 const WEBVIEW_PATH = `${import.meta.env.BASE_URL}floatem-webview`
-const WEBVIEW_REVISION = '1.4.0-103'
+const WEBVIEW_REVISION = '1.4.1-104'
 const SANDBOX_MENU_BAR_HEIGHT = 28
 const COMPACT_CARD_SIZE = 30
 
@@ -146,7 +146,7 @@ export function FloatplaneDemo({ siteLocale, onCollapse }: { siteLocale: DemoLan
   const mainFrameDocument = useMemo(() => {
     const webviewBase = new URL(`${WEBVIEW_PATH}/`, window.location.href).href
     const runtimeUrl = mainSource.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
-    return `<!doctype html><html lang="${siteLocale}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="floatem-webview-url" content="${runtimeUrl}"><base href="${webviewBase}"><title>Floatem</title><script src="./bridge.js"><\/script><script type="module" crossorigin src="./assets/main-CJoDfebw.js"><\/script><link rel="stylesheet" crossorigin href="./assets/main-Bdy3D2SI.css"></head><body><div id="root"></div></body></html>`
+    return `<!doctype html><html lang="${siteLocale}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="floatem-webview-url" content="${runtimeUrl}"><base href="${webviewBase}"><title>Floatem</title><script src="./bridge.js"><\/script><script type="module" crossorigin src="./assets/main-Y7pCRCLD.js"><\/script><link rel="stylesheet" crossorigin href="./assets/main-B_TxxhDE.css"></head><body><div id="root"></div></body></html>`
   }, [mainSource, siteLocale])
   const dragPreviewSource = useMemo(() => `${WEBVIEW_PATH}/index.html?mode=drag-preview&language=${siteLocale}&revision=${WEBVIEW_REVISION}`, [siteLocale])
   const systemClock = useMemo(() => {
